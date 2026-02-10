@@ -1,0 +1,15 @@
+<div class="detail">
+  <button (click)="goBack()">Back</button>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{error}}</div>
+
+  <div *ngIf="user" class="card">
+    <img [src]="user.avatar" alt="avatar" class="avatar" />
+    <div class="info">
+      <div class="row"><span class="label">ID:</span> <span class="value">{{user.id}}</span></div>
+      <div class="row"><span class="label">First Name:</span> <span class="value">{{user.first_name}}</span></div>
+      <div class="row"><span class="label">Last Name:</span> <span class="value">{{user.last_name}}</span></div>
+    </div>
+  </div>
+</div>

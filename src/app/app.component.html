@@ -1,0 +1,23 @@
+<div class="top-loading" *ngIf="isLoading"><div class="top-progress"></div></div>
+<div class="app-overlay" *ngIf="isLoading"><div class="overlay-spinner"></div></div>
+<div class="app-shell" [class.hidden]="isLoading">
+<header class="app-header" *ngIf="showHeader">
+	<div class="brand">AngulatTask</div>
+	<div class="search-wrap">
+		<input [formControl]="searchControl" placeholder="Search user by ID" type="search" class="search-input" />
+		<div class="search-dropdown" *ngIf="(searchControl.value && (loadingSearch || searchResult !== null))">
+			<div class="loading" *ngIf="loadingSearch"><div class="spinner"></div>Searching...</div>
+			<div class="result" *ngIf="!loadingSearch && searchResult">
+				<img [src]="searchResult.avatar" class="avatar"/>
+				<div class="meta">
+					<div class="name">#{{searchResult.id}} — {{searchResult.first_name}} {{searchResult.last_name}}</div>
+				</div>
+				<button class="open-btn" (click)="goToUser()">Open</button>
+			</div>
+			<div class="no" *ngIf="!loadingSearch && !searchResult">No user found</div>
+		</div>
+	</div>
+</header>
+
+<router-outlet></router-outlet>
+</div>

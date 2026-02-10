@@ -1,0 +1,30 @@
+<div class="list-title">Users</div>
+
+<div id="listContainer">
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th class="cell cell-head">Avatar</th>
+        <th class="cell cell-head">ID</th>
+        <th class="cell cell-head">First Name</th>
+        <th class="cell cell-head">Last Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users" class="clickable-row" [routerLink]="['/user', u.id]">
+        <td class="cell avatar-cell"><img [src]="u.avatar" alt="avatar" /></td>
+        <td class="cell">{{u.id}}</td>
+        <td class="cell">{{u.first_name}}</td>
+        <td class="cell">{{u.last_name}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="prev()" [disabled]="currentPage===1">Prev</button>
+
+    <button *ngFor="let p of pages" (click)="goToPage(p)" [class.active]="currentPage===p" class="page-btn">{{p}}</button>
+
+    <button (click)="next()" [disabled]="currentPage===totalPages">Next</button>
+  </div>
+</div>
